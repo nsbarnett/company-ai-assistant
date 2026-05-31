@@ -1,4 +1,5 @@
 # main.py
+# Endpoints
 """
 Run with uvicorn (the ASGI server)
 Without uvicorn, app = FastAPI() just sits there. Nobody is listening for traffic.
@@ -23,8 +24,16 @@ FastAPI processes it
 from fastapi import FastAPI
 import os
 
+from database import engine
+from models import Base
+
+# def main():
 app = FastAPI()
 api_key = os.getenv("OPENAI_API_KEY")
+
+Base.metadata.create_all(
+    bind=engine
+)
 
 @app.get("/")
 def home():
@@ -32,5 +41,5 @@ def home():
 
 
 
-if __name__ ==  "__main__":
-    main()
+# if __name__ ==  "__main__":
+#     main()
