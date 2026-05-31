@@ -27,7 +27,6 @@ import os
 from database import engine
 from models import Base
 
-# def main():
 app = FastAPI()
 api_key = os.getenv("OPENAI_API_KEY")
 
@@ -38,8 +37,3 @@ Base.metadata.create_all(
 @app.get("/")
 def home():
     return {"message": "hello from docker"}
-
-
-
-# if __name__ ==  "__main__":
-#     main()
