@@ -1,0 +1,126 @@
+Build Image:
+--------------
+
+From project folder:
+--------------
+docker build -t company-assistant .
+
+Explanation: docker build
+--------------
+
+Create image.
+-t company-assistant
+
+Give image a name.
+.
+
+Current directory contains Dockerfile.
+
+Verify:
+--------------
+docker images
+
+You should see:
+--------------
+company-assistant
+
+Run Container:
+--------------
+docker run -p 8000:8000 company-assistant
+
+Explanation:
+--------------
+first 8000: Port on your laptop.
+second 8000: Port inside container.
+
+Visit:
+--------------
+http://localhost:8000
+
+Your FastAPI app is now running inside Docker.
+
+Add Environment Variables
+--------------
+Create:
+--------------
+OPENAI_API_KEY=abc123
+
+Use in Python:
+--------------
+import os
+
+api_key = os.getenv("OPENAI_API_KEY")
+
+Pass into Docker:
+--------------
+docker run \
+-p 8000:8000 \
+--env-file .env \
+company-assistant
+
+Now container can access:
+--------------
+os.getenv("OPENAI_API_KEY")
+
+
+What You'll Eventually Build
+After you understand the basics:
+--------------
+FastAPI
+↓
+Docker
+↓
+SQLite/Postgres
+↓
+ChromaDB
+↓
+OpenAI/Ollama
+↓
+RAG
+
+Architecture:
+--------------
+User
+ ↓
+POST /chat
+ ↓
+FastAPI Container
+ ↓
+Database
+ ↓
+Vector Database
+ ↓
+LLM
+ ↓
+Response
+
+
+Commands You Should Know For Interviews
+--------------
+See running containers:
+--------------
+docker ps
+
+Stop container:
+--------------
+docker stop <container_id>
+
+See images:
+--------------
+docker images
+
+Remove image:
+--------------
+docker rmi image_name
+
+View logs:
+--------------
+docker logs <container_id>
+
+Build:
+--------------
+docker build -t app .
+
+Run:
+--------------
+docker run -p 8000:8000 app0

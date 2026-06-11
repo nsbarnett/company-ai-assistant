@@ -15,9 +15,6 @@ SQL Database
 from pydantic import BaseModel
 
 class UserCreate(BaseModel):
-
     name: str
-
     role: str
-
     communication_style: str

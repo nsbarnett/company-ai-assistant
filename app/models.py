@@ -5,7 +5,7 @@ from sqlalchemy import Column
 from sqlalchemy import Integer
 from sqlalchemy import String
 
-from database import Base
+from app.database import Base
 
 # Create users table
 class User(Base):
