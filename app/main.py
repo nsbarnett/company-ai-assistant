@@ -11,6 +11,7 @@ from app.models import Base, User
 
 # UserCreate defines the JSON structure expected by the API
 from app.schemas import UserCreate
+from app.schemas import UserCreate, ChatRequest
 
 # Create FastAPI application instance
 app = FastAPI()
@@ -18,6 +19,10 @@ app = FastAPI()
 # Create all tables defined in models.py
 # If the users table doesn't exist, SQLAlchemy will create it
 Base.metadata.create_all(bind=engine)
+
+@app.get("/")
+def read_root():
+    return {"message": "Company AI Assistant API is running"}
 
 
 def get_db():
@@ -95,3 +100,23 @@ def create_user(
 
     # Convert User object into JSON response
     return new_user
+
+@app.post("/chat")
+def chat(
+    request: ChatRequest,
+    db: Session = Depends(get_db)
+):
+    user = db.query(User).filter(User.id == request.user_id).first()
+
+    if user is None:
+        return {"error": "User not found"}
+    
+    style_instruction = f"Respond in a {user.communication_style} style."
+
+    fake_response = f"{style_instruction} You asked: {request.message}"
+
+    return {
+        "user": user.name,
+        "communication_style": user.communication_style,
+        "response": fake_response
+    }

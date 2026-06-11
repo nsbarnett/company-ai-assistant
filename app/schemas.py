@@ -18,3 +18,7 @@ class UserCreate(BaseModel):
     name: str
     role: str
     communication_style: str
+
+class ChatRequest(BaseModel):
+    user_id: int
+    message: str
